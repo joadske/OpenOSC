@@ -13,6 +13,9 @@ void SettingsView::information(const SettingsMenu &menu, const DeviceInfo &info)
         text("OpenOSC " OPENOSC_VERSION, 12, 54, 280, 14);
         text(board::Current::AboutText, 12, 82, 280, 14);
         text("LVGL 9.6.0", 12, 110);
+#if OPENOSC_BOARD == 706
+        text("Gru edition 1.0  |  jCal", 12, 138, 280, 14);
+#endif
         return;
     }
     char value[96];
