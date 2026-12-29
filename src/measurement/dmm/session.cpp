@@ -1,4 +1,5 @@
 #include "openosc/measurement/dmm/session.hpp"
+#include "openosc/measurement/dmm/jcal.hpp"
 #include "openosc/measurement/dmm/function.hpp"
 #include "openosc/measurement/dmm/ranges.hpp"
 #include "openosc/measurement/dmm/resolution.hpp"
@@ -143,7 +144,9 @@ void Session::thermocouple(bool enabled, uint64_t nowUs) {
 Result Session::view(const Result &packet) const {
     if (thermocouple_ || packet.primary.quantity == Quantity::Temperature)
         return asTemperature(packet, temperatureSettings_, thermocouple_, mcuJunction());
-    return asClampCurrent(packet, clamp_);
+    auto result = asClampCurrent(packet, clamp_);
+    jcal::apply(result);
+    return result;
 }
 void Session::configureClamp(CurrentClamp::Scale scale) {
     if (scale >= CurrentClamp::Count || scale == clamp_) return;
