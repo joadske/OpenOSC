@@ -253,10 +253,10 @@ public:
     void configureClamp(CurrentClamp::Scale scale);
     // functionOf(), as the function of the reading's own quantity (Functions::reported).
     Function reported(const Result &reading) const;
-    // What the logs record: a temperature or a clamp's current as shown, else the packet as decoded
-    // (settling readings too).
+    // What the logs record: a temperature, a clamp's current or a jCal-trimmed reading (Result::trimCounts) as
+    // shown, else the packet as decoded (settling readings too).
     const Result &recorded() const {
-        return shown_.primary.quantity == Quantity::Temperature || shown_.clamp.active() ? shown_ : latest_;
+        return shown_.primary.quantity == Quantity::Temperature || shown_.clamp.active() || shown_.trimCounts ? shown_ : latest_;
     }
     // The newest packet that decoded, as received (SYST:DMM:PACK?); 0 bytes before the first.
     size_t packet(const uint8_t *&data) const { data = raw_; return rawBytes_; }

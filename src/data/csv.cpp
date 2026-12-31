@@ -1,5 +1,6 @@
 #include "openosc/data/csv.hpp"
 #include "openosc/data/decimal.hpp"
+#include "openosc/measurement/dmm/resolution.hpp"
 #include <cstdio>
 #include <cstring>
 
@@ -88,6 +89,10 @@ size_t Csv::dmm(const dmm::Result &result, bool hold, char *out, size_t capacity
         const double celsius = temperature->offsetCelsius();
         if (!Decimal::fixed(celsius, 1, offset, sizeof offset) ||
             (result.primary.valid() && !Decimal::number(result.primary.si - celsius, raw, sizeof raw)))
+            return 0;
+    } else if (result.trimCounts && result.primary.valid()) { // jCal (jcal.hpp): the controller's value, its trim off.
+        const double quantum = dmm::Resolution::of(result).quantum();
+        if (!(quantum > 0) || !Decimal::number(result.primary.si - result.trimCounts * quantum, raw, sizeof raw))
             return 0;
     }
     const int n = std::snprintf(out, capacity, "%s,%lu,%u,%s,%s,%s,%s,%u,%u,%u,%s,%s,%s,%s,%s,%s\r\n", timestamp,

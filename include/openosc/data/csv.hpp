@@ -17,7 +17,8 @@ public:
     // the mapped value, its unit and state in the loop_* columns; null (or no mapped reading): empty.
     // `temperature`: the settings the reading was converted with (GitHub #608). A temperature's value_si has their
     // offset in it: temp_raw_si is the reading before the offset, temp_offset_c the offset. Null, another
-    // quantity or the meter's own REL (a difference, without the offset): empty.
+    // quantity or the meter's own REL (a difference, without the offset): empty. A jCal-trimmed reading
+    // (Result::trimCounts): value_si and display are the trimmed value, temp_raw_si the controller's own.
     static size_t dmm(const dmm::Result &result, bool userHold, char *output, size_t capacity,
                       const dmm::CurrentLoopSettings *loop = nullptr, const dmm::TemperatureSettings *temperature = nullptr);
     static const char *loopState(dmm::LoopSpanState state); // The loop_state column's word, "" for none.
