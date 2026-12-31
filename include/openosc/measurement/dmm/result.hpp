@@ -24,6 +24,9 @@ struct Result {
     // board that has the position (Functions::VfcModel); the function stays V AC (Functions::vfc).
     bool vfc = false;
     uint8_t decimals = 255; // 255: no known decimal-point layout.
+    // jCal (jcal.hpp): the software trim in this reading, in counts of its last digit; 0 none. A decoded
+    // packet never has it, so Session::recorded() knows a trimmed view from the packet.
+    int8_t trimCounts = 0;
     char mainText[16]{}, rawUnit[12]{}, unit[12]{}, secondaryText[20]{};
     // Active: this is the current of a clamp on the V jack (Session), in amperes. The function stays the
     // voltage function that measured it (Functions::identify). A decoded packet never has it.
